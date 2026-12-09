@@ -33,6 +33,10 @@ Optional:
         - type (optional)
     - point_in_time_recovery (block):
         - status (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - ttl (block):
         - status (required)
 EOT
@@ -77,6 +81,11 @@ EOT
     }))
     point_in_time_recovery = optional(object({
       status = optional(string)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     ttl = optional(object({
       status = string
